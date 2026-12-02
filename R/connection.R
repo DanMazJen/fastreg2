@@ -28,17 +28,17 @@ start_session <- function() {
 #'
 #' This triggers automatic clean-up of temporary files used only in your session.
 #'
-#' @param session_login
+#' @param connection_object The output you get from `start_session()`.
 #'
 #' @returns The disconnected session object.
 #'
 #' @export
 #' @examples
 #' end_session(my_connection)
-end_session <- function(session_login) {
+end_session <- function(connection_object) {
   #Disconnect cleanly by triggering duckDB's temp file removal
-  DBI::dbDisconnect(session_login, shutdown = TRUE)
+  DBI::dbDisconnect(connection_object, shutdown = TRUE)
   # Manual clean-up if not...
   #unlink("data/duckdb_temp", recursive = TRUE)
-  return(session_login)
+  return(connection_object)
 }

@@ -6,6 +6,13 @@
 \usage{
 read_register(session_login, register_name, work_dir)
 }
+\arguments{
+\item{register_name}{The name of the register type you want to work with.}
+
+\item{work_dir}{The directory that register's parquet files are stored in.}
+
+\item{connection_object}{The output you get from \code{start_session()}.}
+}
 \value{
 A \code{tbl_duckdb_connection} that is a lazy SQL evaluation until `collect()`` is called
 }

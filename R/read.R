@@ -1,8 +1,8 @@
 #' Title
 #'
-#' @param session_login
-#' @param register_name
-#' @param work_dir
+#' @param connection_object The output you get from `start_session()`.
+#' @param register_name The name of the register type you want to work with.
+#' @param work_dir The directory that register's parquet files are stored in.
 #'
 #' @returns A `tbl_duckdb_connection` that is a lazy SQL evaluation until `collect()`` is called
 #'

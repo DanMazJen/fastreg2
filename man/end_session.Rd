@@ -4,7 +4,10 @@
 \alias{end_session}
 \title{End a session and disconnectto the register database}
 \usage{
-end_session(session_login)
+end_session(connection_object)
+}
+\arguments{
+\item{connection_object}{The output you get from \code{start_session()}.}
 }
 \value{
 The disconnected session object.
