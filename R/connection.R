@@ -1,6 +1,6 @@
 #' Start a session to connect to your register database
 #'
-#' @returns connection
+#' @returns A connection object that is used throughut the session interacting with the registers.
 #'
 #' @export
 #' @examples
@@ -21,4 +21,24 @@ start_session <- function() {
     "
   )
   return(con)
+}
+
+
+#' End a session and disconnectto the register database
+#'
+#' This triggers automatic clean-up of temporary files used only in your session.
+#'
+#' @param session_login
+#'
+#' @returns The disconnected session object.
+#'
+#' @export
+#' @examples
+#' end_session(my_connection)
+end_session <- function(session_login) {
+  #Disconnect cleanly by triggering duckDB's temp file removal
+  DBI::dbDisconnect(session_login, shutdown = TRUE)
+  # Manual clean-up if not...
+  #unlink("data/duckdb_temp", recursive = TRUE)
+  return(session_login)
 }

@@ -7,7 +7,7 @@
 start_session()
 }
 \value{
-connection
+A connection object that is used throughut the session interacting with the registers.
 }
 \description{
 Start a session to connect to your register database
