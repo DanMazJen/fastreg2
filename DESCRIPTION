@@ -10,3 +10,8 @@ Roxygen: list(markdown = TRUE)
 RoxygenNote: 8.0.0
 URL: https://github.com/DanMazJen/fastreg2
 BugReports: https://github.com/DanMazJen/fastreg2/issues
+Imports: 
+    DBI,
+    dplyr,
+    duckdb,
+    glue
