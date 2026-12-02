@@ -13,8 +13,9 @@
 read_register <- function(session_login, register_name, work_dir) {
   register_tbl <- dplyr::tbl(
     session_login,
-    dplyr::sql(glue::glue(
-      "
+    dplyr::sql(
+      glue::glue(
+        "
             SELECT *
             FROM read_parquet(
                 '{work_dir}/{register_name}/**/*.parquet',
@@ -22,7 +23,8 @@ read_register <- function(session_login, register_name, work_dir) {
                 union_by_name = true
                 )
             "
-    ))
+      )
+    )
   )
 
   return(register_tbl)
