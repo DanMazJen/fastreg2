@@ -1,3 +1,10 @@
+#' Start a session to connect to your register database
+#'
+#' @returns connection
+#'
+#' @export
+#' @examples
+#' my_connection <- start_session()
 start_session <- function() {
   con <- DBI::dbConnect(duckdb::duckdb()) # Don't make all :memory: as we use temp
   # Setup config
