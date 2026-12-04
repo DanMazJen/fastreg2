@@ -16,5 +16,7 @@ The disconnected session object.
 This triggers automatic clean-up of temporary files used only in your session.
 }
 \examples{
+\dontrun{
 end_session(my_connection)
+}
 }

@@ -4,8 +4,25 @@
 \alias{convert}
 \title{Convert a single register SAS file to Parquet}
 \usage{
-convert(path, output_dir)
+convert(connection_object, sas_file_path, output_dir)
+}
+\arguments{
+\item{connection_object}{The output you get from \code{start_session()}.}
+
+\item{sas_file_path}{The path to the \code{.sas7bdat} file}
+
+\item{output_dir}{The path}
+}
+\value{
+The same \code{connection_object} you passed.
 }
 \description{
 Convert a single register SAS file to Parquet
+}
+\examples{
+\dontrun{
+rawdata_dir |>
+fastreg::list_sas_files() |>
+purrr::map(\(path) convert(path, output_dir = workdata_dir))
+}
 }

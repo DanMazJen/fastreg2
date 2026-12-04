@@ -13,5 +13,7 @@ A connection object that is used throughut the session interacting with the regi
 Start a session to connect to your register database
 }
 \examples{
+\dontrun{
 my_connection <- start_session()
+}
 }

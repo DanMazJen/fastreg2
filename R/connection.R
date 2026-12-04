@@ -4,7 +4,9 @@
 #'
 #' @export
 #' @examples
+#' \dontrun{
 #' my_connection <- start_session()
+#' }
 start_session <- function() {
   con <- DBI::dbConnect(duckdb::duckdb()) # Don't make all :memory: as we use temp
   # Setup config
@@ -34,7 +36,9 @@ start_session <- function() {
 #'
 #' @export
 #' @examples
+#' \dontrun{
 #' end_session(my_connection)
+#' }
 end_session <- function(connection_object) {
   #Disconnect cleanly by triggering duckDB's temp file removal
   DBI::dbDisconnect(connection_object, shutdown = TRUE)

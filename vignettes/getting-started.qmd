@@ -1,0 +1,117 @@
+---
+title: "Getting Started"
+vignette: >
+  %\VignetteIndexEntry{Getting Started}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: '#>'
+---
+
+```{r}
+#| label: setup
+#| eval: false
+#library(fastreg2)
+devtools::load_all()
+```
+
+We can made some fake data:
+
+
+```{r fake-data}
+#| echo: true
+#| eval: false
+rawdata_dir <- here::here("ext/sas")
+
+registers_tbl <- fastreg::simulate_registers_with_paths(
+  registers = c("lpr3f_diagnoser", "lpr3f_kontakter"),
+  years = as.character(2022:2023),
+  n = 1000000,
+  output_dir = rawdata_dir
+)
+
+sas_paths <- registers_tbl |>
+  furrr::future_pwalk(fastreg::write_to_sas) |>
+  dplyr::pull(output_path)
+```
+
+## Start session
+
+```{r start-session}
+#| eval: false
+my_connection <- start_session()
+```
+
+## Convert to parquet
+
+```{r convert}
+#| echo: true
+#| eval: false
+workdata_dir <- here::here("ext/datalake")
+
+rawdata_dir |>
+  # Show *all* SAS files recursively in `rawdata/`.
+  fastreg::list_sas_files() |>
+  purrr::map(\(path) convert(my_connection, path, output_dir = workdata_dir))
+```
+
+
+## Start exploring
+
+Let's read in a register:
+
+```{r exploring}
+#| eval: false
+lpr3_f_diagnoser <- read_register(
+  my_connection,
+  "lpr3f_diagnoser2022",
+  "ext/datalake"
+)
+```
+
+Now, we can start making queries for analytic processing:
+
+```{r analysis}
+#| eval: false
+lpr3_f_diagnoser |>
+  dplyr::group_by(senere_afkraeftet) |>
+  dplyr::summarise(
+    n = dplyr::n(),
+    .groups = "drop"
+  )
+```
+
+
+
+
+## no 32 bit limit
+
+- 32 bit signed intere limit is 2,147,483,647
+- let's write a 3,000,000,000 long parquet file
+
+
+::: {.callout-note}
+ReadStat's C API (long). In the WizardMac/ReadStat C library, functions like readstat_set_row_limit(parser, long row_limit) and readstat_set_row_offset(parser, long row_offset) use C's long type rather than int32_t.
+
+- Linux & macOS (LP64). long is 64-bit, allowing row counts well past 3 billion.
+- Windows (LLP64). long is 32-bit, capping row offsets/limits at 2,147,483,647 on Windows builds.
+:::
+
+```{r no-bit-limit}
+#| eval: false
+DBI::dbExecute(
+  "
+  COPY (
+    SELECT 1::TINYINT AS val 
+    FROM range(3000000000)
+  ) 
+   TO 'ext/datalake/ones.parquet' 
+   (FORMAT parquet, 
+   COMPRESSION zstd);
+  "
+)
+```
+
+

@@ -8,11 +8,12 @@
 #'
 #' @export
 #' @examples
-#' bef <- read_register(session_login, "bef", "data/E/workdata/701020/parquet")
-#'
-read_register <- function(session_login, register_name, work_dir) {
+#' \dontrun{
+#' bef <- read_register(connection_object, "bef", "data/E/workdata/701020/parquet")
+#' }
+read_register <- function(connection_object, register_name, work_dir) {
   register_tbl <- dplyr::tbl(
-    session_login,
+    connection_object,
     dplyr::sql(
       glue::glue(
         "

@@ -2,7 +2,7 @@
 % Please edit documentation in R/convert.R
 \name{fastreg2_vaccinate}
 \alias{fastreg2_vaccinate}
-\title{Title}
+\title{Vaccinate your fastreg2 converter}
 \usage{
 fastreg2_vaccinate(connection_object)
 }
@@ -13,5 +13,10 @@ fastreg2_vaccinate(connection_object)
 The same \code{connection_object} you passed.
 }
 \description{
-Title
+Installs the \code{read_stat} community extension.
+}
+\examples{
+\dontrun{
+fastreg2_vaccinate(my_connection)
+}
 }

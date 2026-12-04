@@ -15,4 +15,9 @@ Imports:
     DBI,
     dplyr,
     duckdb,
+    fs,
     glue
+Suggests: 
+    knitr,
+    quarto
+VignetteBuilder: quarto
