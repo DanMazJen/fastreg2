@@ -3,5 +3,6 @@
 export(convert)
 export(end_session)
 export(fastreg2_vaccinate)
+export(read_parquet_file)
 export(read_register)
 export(start_session)

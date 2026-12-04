@@ -14,7 +14,7 @@ read_register(connection_object, register_name, work_dir)
 \item{work_dir}{The directory that register's parquet files are stored in.}
 }
 \value{
-A \code{tbl_duckdb_connection} that is a lazy SQL evaluation until `collect()`` is called
+A \code{tbl_duckdb_connection} that is a lazy SQL evaluation until \code{collect()} is called.
 }
 \description{
 Title
