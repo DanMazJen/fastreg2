@@ -46,6 +46,18 @@ my_connection <- start_session()
 
 ## Convert to parquet
 
+You need duckdb version 1.5.5 for compatibility with fastreg2.
+
+You also need to vaccinate so that you're ready to convert.
+
+```{r vaxx}
+#| eval: false
+packageVersion("duckdb")
+fastreg2_vaccinate(my_connection)
+```
+
+now we can convert 🎉
+
 ```{r convert}
 #| echo: true
 #| eval: false
@@ -54,7 +66,9 @@ workdata_dir <- here::here("ext/datalake")
 rawdata_dir |>
   # Show *all* SAS files recursively in `rawdata/`.
   fastreg::list_sas_files() |>
-  purrr::map(\(path) convert(my_connection, path, output_dir = workdata_dir))
+  purrr::map(\(path) {
+    convert_one_file(my_connection, path, output_dir = workdata_dir)
+  })
 ```
 
 
@@ -87,12 +101,77 @@ But often, we're interested in reading in a full register (not considering a uni
 
 
 ```{r read-fill-register}
-lpr3_f_diagnoser <- read_parquet_file(
+#| eval: false
+rawdata_dir |>
+  # Show *all* SAS files recursively in `rawdata/`.
+  fastreg::list_sas_files() |>
+  purrr::map(
+    \(path) {
+      convert_register(my_connection, path, output_dir = workdata_dir)
+    }
+  )
+
+lpr3_f_diagnoser <- read_register(
   my_connection,
-  "lpr3f_diagnoser",
+  "lprf_diagnoser",
   "ext/datalake"
 )
+
+lpr3_f_diagnoser |>
+  dplyr::group_by(senere_afkraeftet) |>
+  dplyr::summarise(
+    n = dplyr::n(),
+    .groups = "drop"
+  )
 ```
+
+Hash joins are fast
+
+```{r hash-join}
+#| eval: false
+lpr3_f_kontakter <- read_register(
+  my_connection,
+  "lprf_kontakter",
+  "ext/datalake"
+)
+
+pnr_list <- lpr3_f_diagnoser |>
+  dplyr::filter(diagnosetype == "A" | diagnosetype == "B") |>
+  dplyr::select(dw_ek_kontakt, diagnosekode) |>
+  dplyr::filter(diagnosekode == "DK594A") |>
+  dplyr::left_join(
+    lpr3_f_kontakter,
+    by = dplyr::join_by(dw_ek_kontakt)
+  ) |>
+  dplyr::select(pnr) |>
+  dplyr::collect()
+
+pnr_list
+```
+
+We now have a PNR list for a special cohort. Lets say we want to use that materialized table in another query:
+
+```{r upload}
+#| eval: false
+# NOTE THAT THIS DOESN'T WORK!
+lpr3_f_kontakter |>
+  dplyr::inner_join(
+    pnr_list,
+    by = dplyr::join_by(pnr)
+  )
+# ERROR!
+
+upload_table_temporarily(my_connection, "pnr_list", pnr_list)
+
+pnr_list <- dplyr::tbl(my_connection, "pnr_list")
+
+lpr3_f_kontakter |>
+  dplyr::inner_join(
+    pnr_list,
+    by = dplyr::join_by(pnr)
+  )
+```
+
 
 ## no 32 bit limit
 
