@@ -60,11 +60,11 @@ rawdata_dir |>
 
 ## Start exploring
 
-Let's read in a register:
+Let's read in one parquet file:
 
 ```{r exploring}
 #| eval: false
-lpr3_f_diagnoser <- read_register(
+lpr3_f_diagnoser <- read_parquet_file(
   my_connection,
   "lpr3f_diagnoser2022",
   "ext/datalake"
@@ -83,8 +83,16 @@ lpr3_f_diagnoser |>
   )
 ```
 
+But often, we're interested in reading in a full register (not considering a unique file). We can do this using the following syntax:
 
 
+```{r read-fill-register}
+lpr3_f_diagnoser <- read_parquet_file(
+  my_connection,
+  "lpr3f_diagnoser",
+  "ext/datalake"
+)
+```
 
 ## no 32 bit limit
 

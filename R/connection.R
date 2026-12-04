@@ -18,7 +18,7 @@ start_session <- function() {
       SET temp_directory = '/data/duckdb_temp';
       SET memory_limit = '8GB'; 
       SET max_temp_directory_size = '60GB';
-      SET threads = 4;
+      SET threads = 6;
       SET preserve_insertion_order = false;
     "
   )
