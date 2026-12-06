@@ -99,7 +99,6 @@ lpr3_f_diagnoser |>
 
 But often, we're interested in reading in a full register (not considering a unique file). We can do this using the following syntax:
 
-
 ```{r read-fill-register}
 #| eval: false
 rawdata_dir |>
@@ -172,6 +171,41 @@ lpr3_f_kontakter |>
   )
 ```
 
+## DuckDB functions
+
+```{r summarise-register}
+#| eval: false
+summarise_register(lpr3_f_kontakter)
+```
+
+## Comparing files
+
+```{r diff-stuff}
+#| eval: false
+# Still not working....
+# requires json and duck_diff extension... Make our own??
+register_diff(
+  connection_object = my_connection,
+  old_parquet_file = "ext/datalake/lpr3f_diagnoser2022.parquet",
+  new_parquet_file = "ext/datalake/lpr3f_diagnoser2022.parquet",
+  primary_key = "dw_ek_kontakt"
+)
+
+register_diff(
+  connection_object = my_connection,
+  old_parquet_file = "ext/datalake/lpr3f_diagnoser2022.parquet",
+  new_parquet_file = "ext/datalake/lpr3f_diagnoser2023.parquet",
+  primary_key = "dw_ek_kontakt"
+)
+
+register_diff_details(
+  connection_object = my_connection,
+  old_parquet_file = "ext/datalake/lpr3f_diagnoser2022.parquet",
+  new_parquet_file = "ext/datalake/lpr3f_kontakter2022.parquet",
+  primary_key = "dw_ek_kontakt",
+  output = "columns"
+)
+```
 
 ## no 32 bit limit
 
