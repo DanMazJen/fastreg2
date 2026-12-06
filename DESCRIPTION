@@ -13,10 +13,14 @@ BugReports: https://github.com/DanMazJen/fastreg2/issues
 Imports: 
     checkmate,
     DBI,
+    dbplyr,
     dplyr,
     duckdb (>= 1.5.5),
     fs,
-    glue
+    glue,
+    rlang,
+    stringr,
+    tidyr
 Suggests: 
     knitr,
     quarto

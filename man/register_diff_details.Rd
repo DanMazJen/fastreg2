@@ -36,5 +36,4 @@ Title
 \dontrun{
 register_diff_details()
 }
-comming_soon...
 }

@@ -39,12 +39,12 @@ summarise_register <- function(register_tbl) {
 #'
 #' @returns Tibble of diff.
 #'
+#' @importFrom rlang .data
 #' @export
 #' @examples
 #' \dontrun{
 #' register_diff_details()
 #' }
-#' comming_soon...
 register_diff_details <- function(
   connection_object,
   old_parquet_file,
